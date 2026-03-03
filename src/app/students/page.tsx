@@ -26,15 +26,14 @@ export default function StudentsPage() {
   );
 
   const handleExport = () => {
-    // Simple mock export logic
     const csvContent = "data:text/csv;charset=utf-8," 
-      + "Name,Phone,Floor,Room,Gender,Status\n"
+      + "F.I.SH,Telefon,Qavat,Xona,Jinsi,Holati\n"
       + filteredStudents.map(s => `${s.fio},${s.phone},${s.floorId},${s.roomNumber},${s.gender},${s.status}`).join("\n");
     
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "students_list.csv");
+    link.setAttribute("download", "talabalar_ruyxati.csv");
     document.body.appendChild(link);
     link.click();
   };
@@ -44,17 +43,17 @@ export default function StudentsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Students</h1>
-            <p className="text-muted-foreground">Manage and track student records.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Talabalar</h1>
+            <p className="text-muted-foreground">Talaba ma'lumotlarini boshqarish va kuzatish.</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" onClick={handleExport} className="shadow-sm">
               <FileDown className="mr-2 h-4 w-4" />
-              Export Excel
+              Excelga yuklash
             </Button>
             <Button className="shadow-md bg-primary">
               <Plus className="mr-2 h-4 w-4" />
-              Add Student
+              Talaba qo'shish
             </Button>
           </div>
         </div>
@@ -63,13 +62,13 @@ export default function StudentsPage() {
           <CardHeader className="pb-3 border-b bg-white/50">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <CardTitle>Database</CardTitle>
-                <CardDescription>View and edit all student information.</CardDescription>
+                <CardTitle>Ma'lumotlar bazasi</CardTitle>
+                <CardDescription>Barcha talabalar haqida ma'lumotlarni ko'rish va tahrirlash.</CardDescription>
               </div>
               <div className="relative w-full md:w-72">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input 
-                  placeholder="Search students..." 
+                  placeholder="Talabalarni qidirish..." 
                   className="pl-9 h-10 border-input"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -81,11 +80,11 @@ export default function StudentsPage() {
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/30">
-                  <TableHead className="pl-6 font-semibold">F.I.O</TableHead>
-                  <TableHead className="font-semibold">Phone</TableHead>
-                  <TableHead className="font-semibold">Floor / Room</TableHead>
-                  <TableHead className="font-semibold">Gender</TableHead>
-                  <TableHead className="font-semibold">Status</TableHead>
+                  <TableHead className="pl-6 font-semibold">F.I.SH</TableHead>
+                  <TableHead className="font-semibold">Telefon</TableHead>
+                  <TableHead className="font-semibold">Qavat / Xona</TableHead>
+                  <TableHead className="font-semibold">Jinsi</TableHead>
+                  <TableHead className="font-semibold">Holati</TableHead>
                   <TableHead className="text-right pr-6"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -98,14 +97,14 @@ export default function StudentsPage() {
                     <TableCell className="text-muted-foreground">{student.phone}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <Badge variant="secondary" className="font-normal">F{student.floorId}</Badge>
-                        <span className="text-sm font-medium">Room {student.roomNumber}</span>
+                        <Badge variant="secondary" className="font-normal">{student.floorId}-qavat</Badge>
+                        <span className="text-sm font-medium">{student.roomNumber}-xona</span>
                       </div>
                     </TableCell>
                     <TableCell>{student.gender}</TableCell>
                     <TableCell>
-                      <Badge variant={student.status === 'active' ? 'default' : 'outline'} className={student.status === 'active' ? "bg-green-500 hover:bg-green-600" : ""}>
-                        {student.status === 'active' ? 'Active' : 'Left'}
+                      <Badge variant={student.status === 'faol' ? 'default' : 'outline'} className={student.status === 'faol' ? "bg-green-500 hover:bg-green-600" : ""}>
+                        {student.status === 'faol' ? 'Faol' : 'Ketgan'}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right pr-6">
@@ -117,10 +116,10 @@ export default function StudentsPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-32">
                           <DropdownMenuItem className="cursor-pointer">
-                            <Edit className="mr-2 h-4 w-4" /> Edit
+                            <Edit className="mr-2 h-4 w-4" /> Tahrirlash
                           </DropdownMenuItem>
                           <DropdownMenuItem className="cursor-pointer text-destructive focus:text-destructive">
-                            <Trash2 className="mr-2 h-4 w-4" /> Delete
+                            <Trash2 className="mr-2 h-4 w-4" /> O'chirish
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -131,7 +130,7 @@ export default function StudentsPage() {
             </Table>
             {filteredStudents.length === 0 && (
               <div className="py-20 text-center">
-                <p className="text-muted-foreground">No students found matching your search.</p>
+                <p className="text-muted-foreground">Qidiruv bo'yicha talabalar topilmadi.</p>
               </div>
             )}
           </CardContent>

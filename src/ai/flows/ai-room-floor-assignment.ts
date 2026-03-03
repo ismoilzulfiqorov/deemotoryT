@@ -1,37 +1,33 @@
 'use server';
 /**
- * @fileOverview An AI-powered tool for suggesting optimal room and floor assignments for new students.
- *
- * - aiRoomFloorAssignment - A function that handles the room and floor assignment process.
- * - AiRoomFloorAssignmentInput - The input type for the aiRoomFloorAssignment function.
- * - AiRoomFloorAssignmentOutput - The return type for the aiRoomFloorAssignment function.
+ * @fileOverview Yangi talabalar uchun optimal xona va qavatlarni tavsiya qilish uchun AI vositasi.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const RoomConfigSchema = z.object({
-  roomNumber: z.string().describe('The unique identifier for the room (e.g., 101, 203A).'),
-  capacity: z.number().int().positive().describe('The maximum number of students the room can accommodate.'),
-  currentOccupancy: z.number().int().min(0).describe('The current number of students occupying the room.'),
+  roomNumber: z.string().describe('Xonaning unikal identifikatori (masalan, 101, 203A).'),
+  capacity: z.number().int().positive().describe('Xona sig‘ishi mumkin bo‘lgan maksimal talabalar soni.'),
+  currentOccupancy: z.number().int().min(0).describe('Xonada hozirda yashayotgan talabalar soni.'),
 });
 
 const FloorConfigSchema = z.object({
-  floorNumber: z.number().int().positive().describe('The floor number (e.g., 1, 2, 3).'),
-  genderAssignment: z.enum(['Male', 'Female', 'Mixed']).describe('The gender assigned to this floor.'),
-  rooms: z.array(RoomConfigSchema).describe('A list of rooms on this floor.'),
+  floorNumber: z.number().int().positive().describe('Qavat raqami.'),
+  genderAssignment: z.enum(['Erkak', 'Ayol', 'Aralash']).describe('Ushbu qavatga tayinlangan jins.'),
+  rooms: z.array(RoomConfigSchema).describe('Ushbu qavatdagi xonalar ro‘yxati.'),
 });
 
 const AiRoomFloorAssignmentInputSchema = z.object({
-  newStudentGender: z.enum(['Male', 'Female']).describe('The gender of the new student to be assigned.'),
-  dormitoryConfig: z.array(FloorConfigSchema).describe('The current configuration of the dormitory, including floors, gender assignments, and room details.'),
+  newStudentGender: z.enum(['Erkak', 'Ayol']).describe('Joylashtirilishi kerak bo‘lgan yangi talabaning jinsi.'),
+  dormitoryConfig: z.array(FloorConfigSchema).describe('Yotoqxonaning joriy konfiguratsiyasi.'),
 });
 export type AiRoomFloorAssignmentInput = z.infer<typeof AiRoomFloorAssignmentInputSchema>;
 
 const AiRoomFloorAssignmentOutputSchema = z.object({
-  suggestedFloorNumber: z.number().int().positive().nullable().describe('The suggested floor number for the new student, or null if no assignment is possible.'),
-  suggestedRoomNumber: z.string().nullable().describe('The suggested room number for the new student, or null if no assignment is possible.'),
-  reasoning: z.string().describe('An explanation of why this assignment was suggested, or why no assignment could be made.'),
+  suggestedFloorNumber: z.number().int().positive().nullable().describe('Tavsiya etilgan qavat raqami, yoki joy bo‘lmasa null.'),
+  suggestedRoomNumber: z.string().nullable().describe('Tavsiya etilgan xona raqami, yoki joy bo‘lmasa null.'),
+  reasoning: z.string().describe('Ushbu tavsiya nima uchun berilganligi yoki nima uchun joy topilmaganligi haqida tushuntirish.'),
 });
 export type AiRoomFloorAssignmentOutput = z.infer<typeof AiRoomFloorAssignmentOutputSchema>;
 
@@ -43,32 +39,31 @@ const prompt = ai.definePrompt({
   name: 'aiRoomFloorAssignmentPrompt',
   input: {schema: AiRoomFloorAssignmentInputSchema},
   output: {schema: AiRoomFloorAssignmentOutputSchema},
-  prompt: `You are an AI assistant for a dormitory administrator. Your task is to suggest the most optimal room and floor assignment for a new student based on the provided dormitory configuration, gender rules, existing occupancy, and available capacity.
+  prompt: `Siz yotoqxona administratori uchun AI yordamchisiz. Vazifangiz - yangi talaba uchun yotoqxona qoidalari, jinsi va bo‘sh joylarga asoslanib eng mos xona va qavatni tavsiya qilishdir.
 
-Here are the rules and criteria you must follow:
-1.  **Gender Matching**: A new student must be assigned to a floor that matches their gender. If a floor is 'Mixed', either gender can be assigned.
-2.  **Available Capacity**: Only suggest rooms and floors that have available capacity (current occupancy < capacity). A room must have at least one spot free.
-3.  **Optimal Placement**: Among valid options, prioritize rooms/floors that help balance occupancy across the dormitory. Try to fill up rooms efficiently without overcrowding, aiming for a balanced distribution.
-4.  **No Assignment**: If no suitable room can be found based on the rules, state that no assignment is possible and explain why.
+Quyidagi qoidalarga amal qiling:
+1. **Jins mosligi**: Yangi talaba o‘z jinsiga mos keladigan qavatga joylashtirilishi kerak. Agar qavat 'Aralash' bo‘lsa, har qanday jins vakili joylashishi mumkin.
+2. **Bo‘sh joy**: Faqat bo‘sh joyi bor xonalarni tavsiya qiling (hozirgi bandlik < sig‘im).
+3. **Optimal joylashuv**: Talabalarni yotoqxona bo‘ylab bir tekis taqsimlashga harakat qiling. Xonalarni haddan tashqari to‘ldirmasdan, samarali to‘ldirishga intiling.
+4. **Joy yo‘qligi**: Agar mos xona topilmasa, buni sababi bilan tushuntiring.
 
-**Input Data:**
+**Kirish ma'lumotlari:**
 
-New Student's Gender: {{{newStudentGender}}}
+Yangi talaba jinsi: {{{newStudentGender}}}
 
-Dormitory Configuration:
+Yotoqxona holati:
 {{#each dormitoryConfig}}
-  Floor Number: {{{floorNumber}}}
-  Gender Assignment: {{{genderAssignment}}}
-  Rooms:
+  Qavat: {{{floorNumber}}}
+  Jins: {{{genderAssignment}}}
+  Xonalar:
   {{#each rooms}}
-    Room Number: {{{roomNumber}}}
-    Capacity: {{{capacity}}}
-    Current Occupancy: {{{currentOccupancy}}}
+    Xona raqami: {{{roomNumber}}}
+    Sig‘im: {{{capacity}}}
+    Hozirgi bandlik: {{{currentOccupancy}}}
   {{/each}}
 {{/each}}
 
-Based on the above information, suggest the most optimal room and floor for the new student, along with your reasoning. Provide the output in a structured JSON format as described in the output schema.
-If no suitable room is found, return 'null' for 'suggestedFloorNumber' and 'suggestedRoomNumber', and explain the reason in the 'reasoning' field. Otherwise, provide the specific floor and room numbers.`,
+Ushbu ma'lumotlarga asoslanib, eng maqbul xona va qavatni tavsiya qiling va sababini o'zbek tilida tushuntiring.`,
 });
 
 const aiRoomFloorAssignmentFlow = ai.defineFlow(

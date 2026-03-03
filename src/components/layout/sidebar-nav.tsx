@@ -26,12 +26,12 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Dashboard", icon: LayoutDashboard, href: "/" },
-  { title: "Students", icon: Users, href: "/students" },
-  { title: "Floors", icon: Layers, href: "/floors" },
-  { title: "Daily Attendance", icon: CheckSquare, href: "/attendance" },
-  { title: "History & Stats", icon: History, href: "/history" },
-  { title: "AI Assistant", icon: Sparkles, href: "/ai-assignment" },
+  { title: "Boshqaruv paneli", icon: LayoutDashboard, href: "/" },
+  { title: "Talabalar", icon: Users, href: "/students" },
+  { title: "Qavatlar", icon: Layers, href: "/floors" },
+  { title: "Kunlik davomat", icon: CheckSquare, href: "/attendance" },
+  { title: "Tarix va statistika", icon: History, href: "/history" },
+  { title: "AI Yordamchi", icon: Sparkles, href: "/ai-assignment" },
 ];
 
 export function SidebarNav() {
@@ -41,7 +41,7 @@ export function SidebarNav() {
     <>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Management</SidebarGroupLabel>
+          <SidebarGroupLabel>Boshqaruv</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -64,14 +64,14 @@ export function SidebarNav() {
             <SidebarMenuButton asChild isActive={pathname === "/profile"}>
               <Link href="/profile">
                 <User className="h-4 w-4" />
-                <span>My Profile</span>
+                <span>Mening profilim</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton className="text-destructive hover:text-destructive hover:bg-destructive/10">
               <LogOut className="h-4 w-4" />
-              <span>Logout</span>
+              <span>Chiqish</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

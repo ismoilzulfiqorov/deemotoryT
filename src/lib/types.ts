@@ -1,8 +1,8 @@
-export type Gender = 'Male' | 'Female';
+export type Gender = 'Erkak' | 'Ayol';
 
-export type StudentStatus = 'active' | 'left';
+export type StudentStatus = 'faol' | 'ketgan';
 
-export type AttendanceStatus = 'Present' | 'Absent without reason' | 'Absent with application';
+export type AttendanceStatus = 'Kelgan' | 'Sababsiz kelmagan' | 'Ariza bilan kelmagan';
 
 export interface Student {
   id: string;
@@ -17,7 +17,7 @@ export interface Student {
 export interface Floor {
   id: number;
   name: string;
-  genderAssignment: Gender | 'Mixed';
+  genderAssignment: Gender | 'Aralash';
   capacity: number;
 }
 

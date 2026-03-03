@@ -11,26 +11,23 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
-  LineChart,
-  Line,
-  Cell
 } from 'recharts';
 
 const statsData = [
-  { name: 'Mon', present: 145, absent: 12 },
-  { name: 'Tue', present: 148, absent: 9 },
-  { name: 'Wed', present: 142, absent: 15 },
-  { name: 'Thu', present: 150, absent: 7 },
-  { name: 'Fri', present: 135, absent: 22 },
-  { name: 'Sat', present: 120, absent: 37 },
-  { name: 'Sun', present: 110, absent: 47 },
+  { name: 'Du', kelgan: 145, kelmagan: 12 },
+  { name: 'Se', kelgan: 148, kelmagan: 9 },
+  { name: 'Ch', kelgan: 142, kelmagan: 15 },
+  { name: 'Pa', kelgan: 150, kelmagan: 7 },
+  { name: 'Ju', kelgan: 135, kelmagan: 22 },
+  { name: 'Sha', kelgan: 120, kelmagan: 37 },
+  { name: 'Yak', kelgan: 110, kelmagan: 47 },
 ];
 
 const floorStats = [
-  { name: 'Floor 1', count: 38, capacity: 40 },
-  { name: 'Floor 2', count: 35, capacity: 40 },
-  { name: 'Floor 3', count: 32, capacity: 35 },
-  { name: 'Floor 4', count: 34, capacity: 35 },
+  { name: '1-qavat', count: 38, capacity: 40 },
+  { name: '2-qavat', count: 35, capacity: 40 },
+  { name: '3-qavat', count: 32, capacity: 35 },
+  { name: '4-qavat', count: 34, capacity: 35 },
 ];
 
 export default function Dashboard() {
@@ -38,49 +35,49 @@ export default function Dashboard() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Overview</h1>
-          <p className="text-muted-foreground">Welcome back, Admin. Here's what's happening today.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">Umumiy ko'rinish</h1>
+          <p className="text-muted-foreground">Xush kelibsiz, Admin. Bugungi holat bilan tanishing.</p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card className="hover:shadow-md transition-shadow border-none shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Students</CardTitle>
+              <CardTitle className="text-sm font-medium">Jami talabalar</CardTitle>
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">157</div>
-              <p className="text-xs text-muted-foreground">+2 from last week</p>
+              <p className="text-xs text-muted-foreground">O'tgan haftadan +2 ta ko'p</p>
             </CardContent>
           </Card>
           <Card className="hover:shadow-md transition-shadow border-none shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Present Today</CardTitle>
+              <CardTitle className="text-sm font-medium">Bugun kelganlar</CardTitle>
               <CheckSquare className="h-4 w-4 text-green-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">142</div>
-              <p className="text-xs text-muted-foreground">90.4% attendance rate</p>
+              <p className="text-xs text-muted-foreground">90.4% davomat ko'rsatkichi</p>
             </CardContent>
           </Card>
           <Card className="hover:shadow-md transition-shadow border-none shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Floors</CardTitle>
+              <CardTitle className="text-sm font-medium">Jami qavatlar</CardTitle>
               <Layers className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">4</div>
-              <p className="text-xs text-muted-foreground">2 Male, 2 Female</p>
+              <p className="text-xs text-muted-foreground">2 erkak, 2 ayol qavati</p>
             </CardContent>
           </Card>
           <Card className="hover:shadow-md transition-shadow border-none shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Occupancy</CardTitle>
+              <CardTitle className="text-sm font-medium">Bandlik</CardTitle>
               <TrendingUp className="h-4 w-4 text-purple-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">94%</div>
-              <p className="text-xs text-muted-foreground">Limited capacity left</p>
+              <p className="text-xs text-muted-foreground">Bo'sh joylar kam</p>
             </CardContent>
           </Card>
         </div>
@@ -88,8 +85,8 @@ export default function Dashboard() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
           <Card className="lg:col-span-4 border-none shadow-sm">
             <CardHeader>
-              <CardTitle>Weekly Attendance Trend</CardTitle>
-              <CardDescription>Number of students present vs absent this week.</CardDescription>
+              <CardTitle>Haftalik davomat tendensiyasi</CardTitle>
+              <CardDescription>Kelgan va kelmagan talabalar soni.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -101,8 +98,8 @@ export default function Dashboard() {
                     <Tooltip 
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                     />
-                    <Bar dataKey="present" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="absent" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="kelgan" name="Kelgan" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="kelmagan" name="Kelmagan" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -111,8 +108,8 @@ export default function Dashboard() {
 
           <Card className="lg:col-span-3 border-none shadow-sm">
             <CardHeader>
-              <CardTitle>Occupancy by Floor</CardTitle>
-              <CardDescription>Current student count vs max capacity.</CardDescription>
+              <CardTitle>Qavatlar bo'yicha bandlik</CardTitle>
+              <CardDescription>Talabalar soni va umumiy sig'im.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">

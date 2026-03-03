@@ -6,15 +6,17 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MOCK_STUDENTS, MOCK_FLOORS } from "@/lib/mock-data";
+import { MOCK_STUDENTS } from "@/lib/mock-data";
 import { AttendanceStatus } from "@/lib/types";
 import { Calendar as CalendarIcon, Save } from "lucide-react";
 import { format } from "date-fns";
+import { uz } from "date-fns/locale";
 import { toast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 export default function AttendancePage() {
   const [attendance, setAttendance] = useState<Record<string, AttendanceStatus>>(
-    Object.fromEntries(MOCK_STUDENTS.map(s => [s.id, 'Present']))
+    Object.fromEntries(MOCK_STUDENTS.map(s => [s.id, 'Kelgan']))
   );
 
   const handleStatusChange = (studentId: string, status: AttendanceStatus) => {
@@ -23,8 +25,8 @@ export default function AttendancePage() {
 
   const handleSave = () => {
     toast({
-      title: "Attendance Saved",
-      description: `Attendance for ${format(new Date(), 'PPP')} has been recorded successfully.`,
+      title: "Davomat saqlandi",
+      description: `${format(new Date(), 'PPP', { locale: uz })} sanasi uchun davomat muvaffaqiyatli qayd etildi.`,
     });
   };
 
@@ -33,34 +35,34 @@ export default function AttendancePage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Daily Attendance</h1>
-            <p className="text-muted-foreground">Mark attendance for all students for today.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Kunlik davomat</h1>
+            <p className="text-muted-foreground">Barcha talabalar uchun bugungi davomatni belgilang.</p>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg shadow-sm text-sm font-medium border">
               <CalendarIcon className="h-4 w-4 text-primary" />
-              {format(new Date(), 'MMMM d, yyyy')}
+              {format(new Date(), 'd-MMMM, yyyy', { locale: uz })}
             </div>
             <Button onClick={handleSave} className="shadow-sm">
               <Save className="mr-2 h-4 w-4" />
-              Save Attendance
+              Davomatni saqlash
             </Button>
           </div>
         </div>
 
         <Card className="border-none shadow-sm overflow-hidden">
           <CardHeader className="bg-white/50 border-b">
-            <CardTitle>Students List</CardTitle>
-            <CardDescription>Click on a status to mark attendance for each student.</CardDescription>
+            <CardTitle>Talabalar ro'yxati</CardTitle>
+            <CardDescription>Davomatni belgilash uchun tugmalardan foydalaning.</CardDescription>
           </CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="pl-6">Student Name</TableHead>
-                  <TableHead>Floor / Room</TableHead>
-                  <TableHead>Current Status</TableHead>
-                  <TableHead className="text-right pr-6">Action</TableHead>
+                  <TableHead className="pl-6">Talaba F.I.SH</TableHead>
+                  <TableHead>Qavat / Xona</TableHead>
+                  <TableHead>Joriy holat</TableHead>
+                  <TableHead className="text-right pr-6">Amal</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -68,16 +70,16 @@ export default function AttendancePage() {
                   <TableRow key={student.id} className="group transition-colors">
                     <TableCell className="pl-6 py-4 font-medium">{student.fio}</TableCell>
                     <TableCell className="text-muted-foreground">
-                      Floor {student.floorId} • Room {student.roomNumber}
+                      {student.floorId}-qavat • {student.roomNumber}-xona
                     </TableCell>
                     <TableCell>
                       <Badge 
                         variant="outline" 
                         className={cn(
                           "transition-all duration-200",
-                          attendance[student.id] === 'Present' && "bg-green-50 text-green-700 border-green-200",
-                          attendance[student.id] === 'Absent without reason' && "bg-red-50 text-red-700 border-red-200",
-                          attendance[student.id] === 'Absent with application' && "bg-blue-50 text-blue-700 border-blue-200",
+                          attendance[student.id] === 'Kelgan' && "bg-green-50 text-green-700 border-green-200",
+                          attendance[student.id] === 'Sababsiz kelmagan' && "bg-red-50 text-red-700 border-red-200",
+                          attendance[student.id] === 'Ariza bilan kelmagan' && "bg-blue-50 text-blue-700 border-blue-200",
                         )}
                       >
                         {attendance[student.id]}
@@ -87,27 +89,30 @@ export default function AttendancePage() {
                       <div className="flex justify-end gap-2">
                         <Button 
                           size="sm" 
-                          variant={attendance[student.id] === 'Present' ? 'default' : 'outline'}
-                          onClick={() => handleStatusChange(student.id, 'Present')}
+                          variant={attendance[student.id] === 'Kelgan' ? 'default' : 'outline'}
+                          onClick={() => handleStatusChange(student.id, 'Kelgan')}
+                          title="Kelgan"
                           className="h-8 px-3"
                         >
-                          P
+                          K
                         </Button>
                         <Button 
                           size="sm" 
-                          variant={attendance[student.id] === 'Absent without reason' ? 'destructive' : 'outline'}
-                          onClick={() => handleStatusChange(student.id, 'Absent without reason')}
+                          variant={attendance[student.id] === 'Sababsiz kelmagan' ? 'destructive' : 'outline'}
+                          onClick={() => handleStatusChange(student.id, 'Sababsiz kelmagan')}
+                          title="Sababsiz kelmagan"
                           className="h-8 px-3"
                         >
-                          AW
+                          SK
                         </Button>
                         <Button 
                           size="sm" 
-                          variant={attendance[student.id] === 'Absent with application' ? 'secondary' : 'outline'}
-                          onClick={() => handleStatusChange(student.id, 'Absent with application')}
+                          variant={attendance[student.id] === 'Ariza bilan kelmagan' ? 'secondary' : 'outline'}
+                          onClick={() => handleStatusChange(student.id, 'Ariza bilan kelmagan')}
+                          title="Ariza bilan kelmagan"
                           className="h-8 px-3"
                         >
-                          AA
+                          AK
                         </Button>
                       </div>
                     </TableCell>
@@ -121,5 +126,3 @@ export default function AttendancePage() {
     </DashboardLayout>
   );
 }
-
-import { cn } from "@/lib/utils";
