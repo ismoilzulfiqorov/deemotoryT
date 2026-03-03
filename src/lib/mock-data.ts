@@ -3,8 +3,8 @@ import { Student, Floor, AdminUser } from './types';
 export const MOCK_FLOORS: Floor[] = [
   { id: 1, name: "1-qavat", genderAssignment: "Erkak", capacity: 40 },
   { id: 2, name: "2-qavat", genderAssignment: "Erkak", capacity: 40 },
-  { id: 3, name: "3-qavat", genderAssignment: "Ayol", capacity: 35 },
-  { id: 4, name: "4-qavat", genderAssignment: "Ayol", capacity: 35 },
+  { id: 3, name: "3-qavat", genderAssignment: "Erkak", capacity: 35 },
+  { id: 4, name: "4-qavat", genderAssignment: "Erkak", capacity: 35 },
 ];
 
 export const MOCK_STUDENTS: Student[] = [

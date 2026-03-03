@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MOCK_FLOORS } from "@/lib/mock-data";
 import { Plus, Settings, Users, ArrowUpRight, Layers } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 
 export default function FloorsPage() {
   return (
@@ -14,12 +15,12 @@ export default function FloorsPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Dormitory Floors</h1>
-            <p className="text-muted-foreground">Configure floor structure and gender rules.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Yotoqxona qavatlari</h1>
+            <p className="text-muted-foreground">Qavatlar tuzilishi va jins qoidalarini sozlash.</p>
           </div>
           <Button className="shadow-md bg-primary">
             <Plus className="mr-2 h-4 w-4" />
-            Add New Floor
+            Yangi qavat qo'shish
           </Button>
         </div>
 
@@ -36,21 +37,21 @@ export default function FloorsPage() {
                     </div>
                     <Badge variant="outline" className={cn(
                       "font-semibold",
-                      floor.genderAssignment === 'Male' && "text-blue-600 bg-blue-50 border-blue-200",
-                      floor.genderAssignment === 'Female' && "text-pink-600 bg-pink-50 border-pink-200",
-                      floor.genderAssignment === 'Mixed' && "text-purple-600 bg-purple-50 border-purple-200",
+                      floor.genderAssignment === 'Erkak' && "text-blue-600 bg-blue-50 border-blue-200",
+                      floor.genderAssignment === 'Ayol' && "text-pink-600 bg-pink-50 border-pink-200",
+                      floor.genderAssignment === 'Aralash' && "text-purple-600 bg-purple-50 border-purple-200",
                     )}>
                       {floor.genderAssignment}
                     </Badge>
                   </div>
                   <CardTitle className="pt-4 text-xl">{floor.name}</CardTitle>
-                  <CardDescription>Total Capacity: {floor.capacity} students</CardDescription>
+                  <CardDescription>Jami sig'im: {floor.capacity} talaba</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-muted-foreground flex items-center gap-1">
-                        <Users className="h-3 w-3" /> Occupancy
+                        <Users className="h-3 w-3" /> Bandlik
                       </span>
                       <span className="font-bold">{occupancy}%</span>
                     </div>
@@ -59,10 +60,10 @@ export default function FloorsPage() {
                 </CardContent>
                 <CardFooter className="bg-muted/30 pt-4 flex gap-2">
                   <Button variant="ghost" size="sm" className="flex-1 h-8 text-xs font-semibold">
-                    <Settings className="mr-1 h-3 w-3" /> Edit
+                    <Settings className="mr-1 h-3 w-3" /> Tahrirlash
                   </Button>
                   <Button variant="secondary" size="sm" className="flex-1 h-8 text-xs font-semibold">
-                    <ArrowUpRight className="mr-1 h-3 w-3" /> Rooms
+                    <ArrowUpRight className="mr-1 h-3 w-3" /> Xonalar
                   </Button>
                 </CardFooter>
               </Card>
@@ -73,5 +74,3 @@ export default function FloorsPage() {
     </DashboardLayout>
   );
 }
-
-import { cn } from "@/lib/utils";
