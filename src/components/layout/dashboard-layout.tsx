@@ -13,9 +13,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           <SidebarHeader className="border-b px-6 py-4">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
-                D
+                T
               </div>
-              <span className="text-xl font-bold tracking-tight text-primary">DormiTrack</span>
+              <span className="text-xl font-bold tracking-tight text-primary">TTJ-1</span>
             </div>
           </SidebarHeader>
           <SidebarNav />
@@ -27,7 +27,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               <div className="relative max-w-md hidden md:block">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input 
-                  placeholder="Search students, floors..." 
+                  placeholder="Qidiruv..." 
                   className="pl-9 bg-muted/50 border-none focus-visible:ring-1"
                 />
               </div>

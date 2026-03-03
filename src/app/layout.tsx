@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'DormiTrack - Yotoqxona boshqaruv tizimi',
+  title: 'TTJ-1 - Yotoqxona boshqaruv tizimi',
   description: 'Zamonaviy, AI-quvvatiga ega yotoqxona boshqaruv platformasi.',
 };
 
