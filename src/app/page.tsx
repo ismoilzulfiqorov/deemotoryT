@@ -67,7 +67,7 @@ export default function Dashboard() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">4</div>
-              <p className="text-xs text-muted-foreground">2 erkak, 2 ayol qavati</p>
+              <p className="text-xs text-muted-foreground">3-qavat qizlar qavati</p>
             </CardContent>
           </Card>
           <Card className="hover:shadow-md transition-shadow border-none shadow-sm">
